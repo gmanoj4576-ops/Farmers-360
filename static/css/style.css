@@ -1,0 +1,989 @@
+/* ==========================================================================
+   AgriConnect - CSS Custom Styles & Animations
+   ========================================================================== */
+
+/* 1. CSS Custom Properties / Design Tokens */
+:root {
+    /* Color Palette */
+    --primary-color: hsl(142, 60%, 23%);        /* Forest Green */
+    --primary-light: #2d8a4e;                    /* Sage Green */
+    --primary-hover: #1e5a32;
+    --accent-color: hsl(43, 95%, 48%);          /* Wheat Gold */
+    --accent-light: #ffd54f;
+    --accent-glow: rgba(245, 158, 11, 0.2);
+    
+    --bg-sky: linear-gradient(180deg, #b3e5fc 0%, #e1f5fe 60%, #fff9c4 100%);
+    --bg-hill-back: hsl(135, 30%, 45%);
+    --bg-hill-mid: hsl(140, 40%, 35%);
+    --bg-hill-front: hsl(142, 50%, 28%);
+    
+    --text-dark: hsl(210, 24%, 16%);            /* Dark Earth */
+    --text-muted: hsl(210, 10%, 45%);
+    --text-light: #ffffff;
+    
+    /* Card Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 15px 35px rgba(0, 0, 0, 0.08), 
+                    0 5px 15px rgba(0, 0, 0, 0.03);
+    
+    /* Typography */
+    --font-primary: 'Outfit', sans-serif;
+    --font-telugu: 'Noto Sans Telugu', sans-serif;
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+}
+
+/* 2. Global Resets & Document Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    background-color: #f1f8e9;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ensure Telugu text displays in its own beautifully set font weight */
+body[lang="te"] {
+    font-family: var(--font-telugu), var(--font-primary);
+}
+
+/* 3. Animated Farming Background Layout */
+.farming-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--bg-sky);
+}
+
+/* Sky Elements */
+.sky {
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    top: 0;
+}
+
+.sun {
+    position: absolute;
+    top: 50px;
+    right: 10%;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffde7 10%, #ffeb3b 50%, #f57f17 100%);
+    box-shadow: 0 0 50px rgba(253, 216, 53, 0.6), 0 0 100px rgba(253, 216, 53, 0.3);
+    animation: pulseSun 8s ease-in-out infinite alternate;
+}
+
+@keyframes pulseSun {
+    0% { transform: scale(1); box-shadow: 0 0 40px rgba(253, 216, 53, 0.5); }
+    100% { transform: scale(1.08); box-shadow: 0 0 70px rgba(253, 216, 53, 0.8), 0 0 120px rgba(245, 127, 23, 0.4); }
+}
+
+/* Clouds */
+.clouds {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 100px;
+    filter: blur(2px);
+}
+
+.cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+}
+
+.cloud-1 {
+    width: 180px;
+    height: 60px;
+    top: 60px;
+    left: -200px;
+    animation: drift 50s linear infinite;
+    opacity: 0.9;
+}
+.cloud-1::before { width: 90px; height: 90px; top: -45px; left: 30px; }
+.cloud-1::after { width: 70px; height: 70px; top: -30px; right: 25px; }
+
+.cloud-2 {
+    width: 260px;
+    height: 80px;
+    top: 130px;
+    left: -300px;
+    animation: drift 75s linear infinite;
+    animation-delay: -20s;
+    opacity: 0.8;
+}
+.cloud-2::before { width: 120px; height: 120px; top: -60px; left: 40px; }
+.cloud-2::after { width: 100px; height: 100px; top: -40px; right: 40px; }
+
+.cloud-3 {
+    width: 140px;
+    height: 50px;
+    top: 40px;
+    left: -150px;
+    animation: drift 35s linear infinite;
+    animation-delay: -10s;
+    opacity: 0.75;
+}
+.cloud-3::before { width: 70px; height: 70px; top: -35px; left: 20px; }
+.cloud-3::after { width: 55px; height: 55px; top: -25px; right: 20px; }
+
+@keyframes drift {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(100vw + 400px)); }
+}
+
+/* Hills / Mountains (SVG-free vector look) */
+.hills {
+    position: absolute;
+    width: 100%;
+    height: 60%;
+    bottom: 0;
+}
+
+.hill {
+    position: absolute;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    width: 150%;
+    left: -25%;
+}
+
+.hill-back {
+    height: 100%;
+    bottom: -15%;
+    background: var(--bg-hill-back);
+    transform: rotate(-1deg);
+    opacity: 0.7;
+}
+
+.hill-mid {
+    height: 85%;
+    bottom: -20%;
+    background: var(--bg-hill-mid);
+    transform: rotate(2deg);
+    opacity: 0.85;
+}
+
+.hill-front {
+    height: 70%;
+    bottom: -30%;
+    background: var(--bg-hill-front);
+    transform: rotate(-2deg);
+    box-shadow: inset 0 30px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Swaying Wheat Fields */
+.field-crops {
+    position: absolute;
+    top: 5%;
+    left: 20%;
+    width: 60%;
+    height: 60px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.crop-stalk {
+    width: 3px;
+    height: 50px;
+    background: var(--accent-color);
+    position: relative;
+    border-radius: 2px;
+    transform-origin: bottom center;
+    animation: sway 4s ease-in-out infinite alternate;
+}
+
+/* Wheat Heads / Seeds */
+.crop-stalk::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: -4px;
+    width: 11px;
+    height: 15px;
+    background: radial-gradient(ellipse at center, var(--accent-light) 30%, var(--accent-color) 100%);
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Add custom animations & positions for individual stalks */
+.crop-1 { height: 45px; animation-delay: -0.2s; animation-duration: 3.5s; }
+.crop-2 { height: 55px; animation-delay: -0.8s; animation-duration: 4.2s; }
+.crop-3 { height: 40px; animation-delay: -1.5s; animation-duration: 3.8s; }
+.crop-4 { height: 50px; animation-delay: -2.3s; animation-duration: 4.5s; }
+.crop-5 { height: 48px; animation-delay: -0.5s; animation-duration: 3.9s; }
+.crop-6 { height: 52px; animation-delay: -1.2s; animation-duration: 4.1s; }
+.crop-7 { height: 43px; animation-delay: -2.8s; animation-duration: 3.7s; }
+.crop-8 { height: 50px; animation-delay: -1.9s; animation-duration: 4.3s; }
+
+@keyframes sway {
+    0% { transform: rotate(-5deg); }
+    100% { transform: rotate(12deg); }
+}
+
+/* Leaves and Breeze Overlay */
+.breeze-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    pointer-events: none;
+}
+
+.leaf {
+    position: absolute;
+    width: 15px;
+    height: 8px;
+    background: #81c784;
+    border-radius: 100% 0 100% 0;
+    opacity: 0.7;
+}
+
+.leaf-1 {
+    top: 30%;
+    left: -50px;
+    animation: blow-leaf 18s linear infinite;
+}
+
+.leaf-2 {
+    top: 45%;
+    left: -50px;
+    animation: blow-leaf 24s linear infinite;
+    animation-delay: -5s;
+    background: #ffd54f; /* gold leaf */
+}
+
+.leaf-3 {
+    top: 60%;
+    left: -50px;
+    animation: blow-leaf 20s linear infinite;
+    animation-delay: -10s;
+}
+
+@keyframes blow-leaf {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate(50vw, 40px) rotate(180deg);
+    }
+    100% {
+        transform: translate(110vw, -30px) rotate(360deg);
+    }
+}
+
+.breeze {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+}
+
+.breeze-1 {
+    top: 35%;
+    width: 250px;
+    animation: blow-wind 12s linear infinite;
+}
+.breeze-2 {
+    top: 55%;
+    width: 350px;
+    animation: blow-wind 16s linear infinite;
+    animation-delay: -4s;
+}
+
+@keyframes blow-wind {
+    0% { left: -350px; opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { left: 100%; opacity: 0; }
+}
+
+
+/* 4. App Layout Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Styling */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    backdrop-filter: blur(12px);
+    margin-bottom: 2rem;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+    box-shadow: 0 4px 10px rgba(45, 138, 78, 0.3);
+}
+
+.logo-icon i {
+    width: 22px;
+    height: 22px;
+}
+
+.logo-text h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.logo-text span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Top Navigation Buttons */
+.header-controls {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.control-btn {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: white;
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--text-dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition-smooth);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.control-btn i {
+    width: 16px;
+    height: 16px;
+    color: var(--primary-light);
+}
+
+.control-btn:hover {
+    background: var(--primary-light);
+    color: white;
+    border-color: var(--primary-light);
+}
+
+.control-btn:hover i {
+    color: white;
+}
+
+/* Active Voice Assistant State */
+#voice-helper-btn.active {
+    background: var(--accent-color);
+    color: var(--text-dark);
+    border-color: var(--accent-color);
+    animation: alertPulse 2s infinite alternate;
+}
+
+#voice-helper-btn.active i {
+    color: var(--text-dark);
+}
+
+@keyframes alertPulse {
+    0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+    100% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+}
+
+
+/* 5. Main Content Structure */
+.main-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Left Section: Welcome message */
+.welcome-section {
+    padding-right: 1.5rem;
+    color: var(--text-dark);
+}
+
+.welcome-section h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--primary-color);
+    margin-bottom: 1.2rem;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+.welcome-section p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #37474f;
+    margin-bottom: 2rem;
+    font-weight: 450;
+}
+
+.feature-badges {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    backdrop-filter: blur(5px);
+    transition: var(--transition-smooth);
+}
+
+.badge:hover {
+    transform: translateY(-3px);
+    background: white;
+    box-shadow: 0 8px 20px rgba(45, 138, 78, 0.1);
+}
+
+.badge i {
+    width: 24px;
+    height: 24px;
+    color: var(--primary-light);
+}
+
+
+/* 6. Right Section: Glassmorphism Card Container */
+.auth-card-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s ease;
+}
+
+/* Border highlights based on active roles */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-light), var(--accent-color));
+}
+
+/* 7. Role Selector Tabs */
+.role-selector-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.role-selector-section h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+}
+
+.role-tab {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1.5px solid rgba(0, 0, 0, 0.05);
+    border-radius: 14px;
+    padding: 0.75rem 0.5rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.4rem;
+    transition: var(--transition-smooth);
+    outline: none;
+    font-family: inherit;
+}
+
+.role-icon-wrapper {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(45, 138, 78, 0.08);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--primary-light);
+    transition: var(--transition-smooth);
+}
+
+.role-icon-wrapper i {
+    width: 18px;
+    height: 18px;
+}
+
+.role-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.role-subtitle {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    line-height: 1.2;
+    padding: 0 0.2rem;
+}
+
+/* Hover States for Tabs */
+.role-tab:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    border-color: var(--primary-light);
+}
+
+/* Active State for Tabs */
+.role-tab.active {
+    background: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 6px 15px rgba(45, 138, 78, 0.08), 
+                inset 0 0 0 1px var(--primary-color);
+}
+
+.role-tab.active .role-icon-wrapper {
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.08);
+}
+
+.role-tab.active .role-title {
+    color: var(--primary-color);
+}
+
+
+/* 8. Slide Toggle Login / Register Buttons */
+.auth-toggle-bar {
+    position: relative;
+    display: flex;
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.toggle-btn {
+    flex: 1;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 0.6rem 0;
+    cursor: pointer;
+    z-index: 2;
+    transition: var(--transition-smooth);
+}
+
+.toggle-btn.active {
+    color: var(--text-dark);
+}
+
+.slider-bg {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    height: calc(100% - 8px);
+    background: white;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: var(--transition-bounce);
+    z-index: 1;
+}
+
+/* Slide position shift on registration tab */
+.auth-toggle-bar.register-active .slider-bg {
+    left: calc(50%);
+}
+
+
+/* 9. Alert Notices Styles */
+.alert-message {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 550;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    animation: slideDown 0.3s ease;
+}
+
+.alert-message.success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.alert-message.error {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.alert-message.hidden {
+    display: none;
+}
+
+.close-alert-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+    display: flex;
+    align-items: center;
+}
+
+.close-alert-btn i {
+    width: 14px;
+    height: 14px;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* 10. Core Forms Styling */
+.auth-forms-wrapper {
+    position: relative;
+}
+
+.auth-form {
+    display: none;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.auth-form.active {
+    display: flex;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+    transition: var(--transition-smooth);
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.6rem;
+    border: 1.5px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    background: rgba(255, 255, 255, 0.8);
+    transition: var(--transition-smooth);
+    outline: none;
+}
+
+/* Input Focus States */
+.input-wrapper input:focus {
+    border-color: var(--primary-light);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(45, 138, 78, 0.12);
+}
+
+.input-wrapper input:focus + i, 
+.input-wrapper input:focus ~ i {
+    color: var(--primary-light);
+}
+
+/* Submit Buttons */
+.submit-btn {
+    border: none;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+    color: white;
+    border-radius: 12px;
+    padding: 0.85rem 1.5rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 12px rgba(45, 138, 78, 0.25);
+    margin-top: 0.5rem;
+}
+
+.submit-btn i {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
+    box-shadow: 0 6px 18px rgba(45, 138, 78, 0.35);
+}
+
+.submit-btn:hover i {
+    transform: translateX(4px);
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+
+/* 11. Women Support / Representative Special Fields */
+.special-fields-section {
+    background: rgba(245, 158, 11, 0.05);
+    border: 1.5px dashed rgba(245, 158, 11, 0.3);
+    border-radius: 14px;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    animation: expandSection 0.4s ease;
+}
+
+@keyframes expandSection {
+    from { opacity: 0; transform: scaleY(0.9); }
+    to { opacity: 1; transform: scaleY(1); }
+}
+
+.special-fields-section.hidden {
+    display: none;
+}
+
+.special-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: hsl(35, 90%, 40%);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.special-badge i {
+    width: 16px;
+    height: 16px;
+}
+
+.special-help-text {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: hsl(35, 30%, 35%);
+}
+
+
+/* 12. Voice Assistance Hover / Status Box */
+.voice-tip-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.voice-tip-container i {
+    width: 16px;
+    height: 16px;
+    color: var(--primary-light);
+    flex-shrink: 0;
+}
+
+
+/* 13. Footer Styling */
+.app-footer {
+    text-align: center;
+    padding: 1.5rem 0 0.5rem 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
+    margin-top: 2rem;
+}
+
+
+/* 14. Responsive Layout adjustments (Media Queries) */
+@media (max-width: 900px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .welcome-section {
+        padding-right: 0;
+    }
+    
+    .welcome-section h2 {
+        font-size: 2.2rem;
+    }
+    
+    .feature-badges {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .logo-area {
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-container {
+        padding: 0.75rem;
+    }
+    
+    .app-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        padding: 1rem;
+        text-align: center;
+    }
+    
+    .header-controls {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .glass-card {
+        padding: 1.2rem;
+        border-radius: 18px;
+    }
+    
+    .role-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .role-tab {
+        padding: 0.6rem 0.3rem;
+    }
+    
+    .role-title {
+        font-size: 0.8rem;
+    }
+    
+    .role-subtitle {
+        display: none; /* Hide subtitles on very small screens to fit layout */
+    }
+}

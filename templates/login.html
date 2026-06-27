@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriConnect - Rural Employment & Agriculture Platform</title>
+    
+    <!-- Google Fonts for modern styling & Telugu support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons for clean, modern interface icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- 1. CSS Animated Farming Background -->
+    <div class="farming-background">
+        <!-- Sun & Sky Elements -->
+        <div class="sky">
+            <div class="sun"></div>
+            <div class="clouds">
+                <div class="cloud cloud-1"></div>
+                <div class="cloud cloud-2"></div>
+                <div class="cloud cloud-3"></div>
+            </div>
+        </div>
+        
+        <!-- Mountains/Hills (Parallax effect layers) -->
+        <div class="hills">
+            <div class="hill hill-back"></div>
+            <div class="hill hill-mid"></div>
+            <div class="hill hill-front">
+                <!-- Swaying Crops/Wheat Elements (Vectorized) -->
+                <div class="field-crops">
+                    <div class="crop-stalk crop-1"></div>
+                    <div class="crop-stalk crop-2"></div>
+                    <div class="crop-stalk crop-3"></div>
+                    <div class="crop-stalk crop-4"></div>
+                    <div class="crop-stalk crop-5"></div>
+                    <div class="crop-stalk crop-6"></div>
+                    <div class="crop-stalk crop-7"></div>
+                    <div class="crop-stalk crop-8"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wind Particles -->
+        <div class="breeze-container">
+            <div class="leaf leaf-1"></div>
+            <div class="leaf leaf-2"></div>
+            <div class="leaf leaf-3"></div>
+            <div class="breeze breeze-1"></div>
+            <div class="breeze breeze-2"></div>
+        </div>
+    </div>
+
+    <!-- 2. Main Layout Container -->
+    <div class="app-container">
+        
+        <!-- Top Navigation Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="sprout"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>AgriConnect</h1>
+                    <span data-translate="tagline">Connecting Rural Hands & Lands</span>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <!-- Voice Guidance Toggle -->
+                <button id="voice-helper-btn" class="control-btn" title="Toggle Voice Assistance" aria-label="Toggle Voice Assistance">
+                    <i data-lucide="volume-2"></i>
+                    <span class="btn-text" data-translate="voice_helper_btn">Voice Assistant: Off</span>
+                </button>
+
+                <!-- Language Toggle -->
+                <button id="lang-toggle-btn" class="control-btn" title="Switch Language" aria-label="Switch Language">
+                    <i data-lucide="languages"></i>
+                    <span class="btn-text">తెలుగు</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Welcome Info Section -->
+            <section class="welcome-section">
+                <h2 data-translate="welcome_title">Empowering Rural India Together</h2>
+                <p data-translate="welcome_desc">Find farm labor, discover job opportunities, cattle, sheep trade, groundwater resources, and obtain customized crop advice all in one smart portal.</p>
+                
+                <div class="feature-badges">
+                    <div class="badge">
+                        <i data-lucide="users"></i>
+                        <span data-translate="badge_labor">Farm Jobs</span>
+                    </div>
+                    <div class="badge">
+                        <i data-lucide="droplet"></i>
+                        <span data-translate="badge_water">Water Finder</span>
+                    </div>
+                    <div class="badge">
+                        <i data-lucide="leaf"></i>
+                        <span data-translate="badge_crops">Crop Guide</span>
+                    </div>
+                    <div class="badge">
+                        <i data-lucide="heart-handshake"></i>
+                        <span data-translate="badge_women">Women Support</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Login/Registration Card -->
+            <section class="auth-card-container">
+                <div class="glass-card">
+                    
+                    <!-- Role Selector Grid -->
+                    <div class="role-selector-section">
+                        <h3 data-translate="select_role_label">Choose Your Profile</h3>
+                        <div class="role-grid">
+                            <!-- Farmer Tab -->
+                            <button class="role-tab active" data-role="farmer">
+                                <div class="role-icon-wrapper">
+                                    <i data-lucide="user-check"></i>
+                                </div>
+                                <span class="role-title" data-translate="role_farmer">Farmer</span>
+                                <span class="role-subtitle" data-translate="role_farmer_sub">Post Jobs & Get Crops Info</span>
+                            </button>
+                            
+                            <!-- Worker Tab -->
+                            <button class="role-tab" data-role="worker">
+                                <div class="role-icon-wrapper">
+                                    <i data-lucide="users"></i>
+                                </div>
+                                <span class="role-title" data-translate="role_worker">Worker</span>
+                                <span class="role-subtitle" data-translate="role_worker_sub">Find Agriculture Work</span>
+                            </button>
+                            
+                            <!-- Women Representative Tab -->
+                            <button class="role-tab" data-role="representative">
+                                <div class="role-icon-wrapper">
+                                    <i data-lucide="heart"></i>
+                                </div>
+                                <span class="role-title" data-translate="role_representative">Women Helper</span>
+                                <span class="role-subtitle" data-translate="role_representative_sub">Register on behalf of Women</span>
+                            </button>
+                            
+                            <!-- Cattle/Sheep Farmer Tab -->
+                            <button class="role-tab" data-role="cattle_sheep_farmer">
+                                <div class="role-icon-wrapper">
+                                    <i data-lucide="paw-print"></i>
+                                </div>
+                                <span class="role-title" data-translate="role_cattle">Livestock</span>
+                                <span class="role-subtitle" data-translate="role_cattle_sub">Buy/Sell Cattle & Sheep</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Auth Form Container -->
+                    <div class="auth-forms-wrapper">
+                        
+                        <!-- Toggle between Login / Sign Up -->
+                        <div class="auth-toggle-bar">
+                            <button id="toggle-login-btn" class="toggle-btn active" data-translate="tab_login">Sign In</button>
+                            <button id="toggle-register-btn" class="toggle-btn" data-translate="tab_register">Register</button>
+                            <div class="slider-bg"></div>
+                        </div>
+
+                        <!-- Info Alerts (Toast-like notices) -->
+                        <div id="alert-box" class="alert-message hidden">
+                            <span class="alert-text"></span>
+                            <button class="close-alert-btn"><i data-lucide="x"></i></button>
+                        </div>
+
+                        <!-- A. Login Form -->
+                        <form id="login-form" class="auth-form active">
+                            <input type="hidden" name="role" id="login-role" value="farmer">
+                            
+                            <div class="form-group">
+                                <label for="login-phone" data-translate="label_phone">Mobile Number</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="phone"></i>
+                                    <input type="tel" id="login-phone" placeholder="Enter your 10 digit number" required pattern="[0-9]{10}">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="login-password" data-translate="label_password">Password</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="lock"></i>
+                                    <input type="password" id="login-password" placeholder="Enter password" required minlength="4">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="submit-btn">
+                                <span data-translate="btn_login_submit">Sign In to Account</span>
+                                <i data-lucide="arrow-right"></i>
+                            </button>
+                        </form>
+
+                        <!-- B. Registration Form -->
+                        <form id="register-form" class="auth-form">
+                            <input type="hidden" name="role" id="register-role" value="farmer">
+                            
+                            <div class="form-group">
+                                <label for="register-name" data-translate="label_fullname">Full Name</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="user"></i>
+                                    <input type="text" id="register-name" placeholder="Enter your full name" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-phone" data-translate="label_phone">Mobile Number</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="phone"></i>
+                                    <input type="tel" id="register-phone" placeholder="Enter your 10 digit number" required pattern="[0-9]{10}">
+                                </div>
+                            </div>
+
+                            <!-- Women Employment Support Specific Fields (Hidden by default, shown when role = representative) -->
+                            <div id="representative-fields" class="special-fields-section hidden">
+                                <div class="special-badge">
+                                    <i data-lucide="heart-handshake"></i>
+                                    <span data-translate="rep_mode_title">Women Support mode active</span>
+                                </div>
+                                <p class="special-help-text" data-translate="rep_mode_desc">This allows you to register and manage applications for a woman worker who does not have access to a smartphone.</p>
+                                
+                                <div class="form-group">
+                                    <label for="rep-name" data-translate="label_rep_name">Representative Name (Your Name)</label>
+                                    <div class="input-wrapper">
+                                        <i data-lucide="shield-check"></i>
+                                        <input type="text" id="rep-name" placeholder="Enter representative name">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="rep-phone" data-translate="label_rep_phone">Representative Mobile</label>
+                                    <div class="input-wrapper">
+                                        <i data-lucide="smartphone"></i>
+                                        <input type="tel" id="rep-phone" placeholder="Representative phone number" pattern="[0-9]{10}">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-password" data-translate="label_password">Create Password</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="lock"></i>
+                                    <input type="password" id="register-password" placeholder="Create a secure password (min 4 chars)" required minlength="4">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="submit-btn">
+                                <span data-translate="btn_register_submit">Complete Registration</span>
+                                <i data-lucide="check"></i>
+                            </button>
+                        </form>
+
+                    </div>
+
+                    <!-- Voice Helper Tip Area -->
+                    <div class="voice-tip-container">
+                        <i data-lucide="help-circle"></i>
+                        <span id="voice-tip-text" data-translate="voice_welcome_tip">Need assistance? Turn on the Voice Assistant to hear guidance.</span>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 AgriConnect. <span data-translate="footer_rights">All Rights Reserved. Designed for rural empowerment.</span></p>
+        </footer>
+    </div>
+
+    <!-- Script to execute client behavior -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script>
+        // Initialize Lucide icons after DOM loads
+        lucide.createIcons();
+    </script>
+</body>
+</html>
